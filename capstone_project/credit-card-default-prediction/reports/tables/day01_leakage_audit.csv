@@ -1,0 +1,12 @@
+column,meaning,when_known,decision
+ID,Sequential customer row ID (1..30000),Identifier (non-predictive),EXCLUDE — IDENTIFIER
+LIMIT_BAL,Credit limit in NT$,Known pre-Oct 2005 (account profile),KEEP
+SEX,"Gender code (1=male, 2=female)",Known pre-Oct 2005,KEEP
+EDUCATION,"Education code (1..6, 0)",Known pre-Oct 2005,KEEP
+MARRIAGE,"Marital status code (1..3, 0)",Known pre-Oct 2005,KEEP
+AGE,Age in years,Known pre-Oct 2005,KEEP
+PAY_0,Repayment status in Sep 2005 (-2..8),Latest pre-Oct status (closest to target),KEEP (monitor)
+PAY_2..PAY_6,Repayment status Aug..Apr 2005,Historical Apr–Aug 2005,KEEP
+BILL_AMT1..6,Bill statement amounts Sep..Apr 2005,Historical Apr–Sep 2005,KEEP
+PAY_AMT1..6,Previous payment amounts Sep..Apr 2005,Historical Apr–Sep 2005,KEEP
+default payment next month,Defaulted in Oct 2005? (1/0),POST-CUTOFF TARGET (Oct 2005),TARGET

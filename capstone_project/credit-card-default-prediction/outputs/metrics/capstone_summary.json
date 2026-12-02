@@ -1,0 +1,49 @@
+{
+  "project": "Credit Card Default Prediction",
+  "dataset": "UCI Default of Credit Card Clients (ID 350)",
+  "n_rows": 30000,
+  "n_features": 23,
+  "target": "default payment next month",
+  "positive_rate_train": 0.22120833333333334,
+  "positive_rate_test": 0.22116666666666668,
+  "primary_metric": "average_precision",
+  "baselines": {
+    "trivial_cv_ap": 0.2212,
+    "rule_pay0_cv_ap": 0.4408,
+    "rule_pay0_lift_top20": 2.39
+  },
+  "final_model": "Untuned RF (tuning inconclusive)",
+  "best_features_added": [],
+  "cv_ap_untuned": 0.5367,
+  "cv_ap_tuned_candidate": 0.5616,
+  "tuning_gain": 0.0249,
+  "untuned_fold_spread": 0.0292,
+  "tuning_gain_exceeds_spread": false,
+  "test_metrics": {
+    "n_samples": 6000,
+    "positive_rate": 0.2212,
+    "average_precision": 0.5338,
+    "roc_auc": 0.7594,
+    "precision": 0.6207,
+    "recall": 0.37,
+    "f1": 0.4636,
+    "precision_at_top20": 0.5517,
+    "lift_at_top20": 2.4943,
+    "precision_at_top10": 0.6767,
+    "lift_at_top10": 3.0595,
+    "tn": 4373,
+    "fp": 300,
+    "fn": 836,
+    "tp": 491
+  },
+  "good_enough_met": false,
+  "tuned_candidate_params_cv_only": {
+    "clf__n_estimators": 150,
+    "clf__min_samples_split": 20,
+    "clf__min_samples_leaf": 5,
+    "clf__max_features": 0.5,
+    "clf__max_depth": 8,
+    "clf__class_weight": "balanced_subsample"
+  },
+  "test_holdout_integrity_note": "This test split was inspected in an earlier draft while comparing the tuned candidate. Treat test metrics as descriptive, not a pristine unbiased final estimate; obtain new external/temporal validation before production claims."
+}

@@ -1,0 +1,7 @@
+FEATURE,SOURCE,HYPOTHESIS,BASE_CV_AP,NEW_CV_AP,SCORE_CHANGE,FOLDS_IMPROVED,DAY2_SPREAD,VERDICT
+utilization_sep,Domain knowledge / ratio,High credit utilization (BILL_AMT1/LIMIT_BAL) → higher default probability,0.5367,0.5335,-0.0033,0,0.0292,DISCARDED
+pay_to_bill_ratio_sep,Domain knowledge / ratio,Low PAY_AMT1/BILL_AMT2 ratio (minimum payment only) → higher default probability,0.5367,0.5349,-0.0019,2,0.0292,DISCARDED
+delinquency_count_6m,Aggregation across PAY_0..PAY_6,More months with any delinquency (PAY_*>=1) → higher chronic default risk,0.5367,0.5356,-0.0012,2,0.0292,DISCARDED
+max_delinquency_6m,Aggregation across PAY_0..PAY_6,Peak delinquency severity over 6 months → captures worst historical behavior,0.5367,0.5334,-0.0033,0,0.0292,DISCARDED
+delinquency_trend,Time decomposition / trend,Positive PAY_0-PAY_6 trend (worsening) → elevated default risk vs improving trajectory,0.5367,0.536,-0.0008,1,0.0292,DISCARDED
+high_util_and_late,Interaction / domain knowledge,Interaction: util>80% AND PAY_0>=1 — dual financial-stress signal,0.5367,0.535,-0.0018,2,0.0292,DISCARDED
