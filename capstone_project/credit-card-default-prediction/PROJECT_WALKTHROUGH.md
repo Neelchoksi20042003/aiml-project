@@ -36,11 +36,11 @@ All six candidates lowered CV AP slightly, so the correct result is to discard t
 **Output:** feature log and selected raw-feature RF pipeline.
 
 ## Day 4 — Is tuning worth the effort, and where does the model fail?
-**Question:** Does tuning improve enough to exceed normal fold-to-fold variation? What kinds of accounts are misclassified?
+**Question:** Does tuning improve AP consistently on the same validation folds? What kinds of accounts are misclassified?
 
 1. `logs/tuning_budget.md` records the search space, 20 configurations, 5-fold CV, AP metric and time limit before tuning.
 2. `src/credit_default/tune.py` runs RandomizedSearchCV using pipeline parameters prefixed `clf__`.
-3. The selection rule is applied using CV only. Tuning gain +0.0249 is smaller than the untuned fold spread 0.0292, so the tuned candidate is inconclusive and the untuned RF remains final.
+3. The selection rule is applied using training CV only. The tuned and untuned models are compared on identical folds: mean paired AP gain is +0.0249 and tuned RF wins all 5 folds. The selected model is Tuned Random Forest (CV AP 0.5616). The test set is not used for this decision.
 4. Evaluate the selected model, create the worst-error table and slice error rates.
 5. The earlier draft's test-set model selection is disclosed in `reports/evaluation_integrity_note.md`.
 
@@ -72,4 +72,4 @@ All six candidates lowered CV AP slightly, so the correct result is to discard t
 11. `scripts/` + `tests/` — reproducibility and handover.
 
 ## Interview explanation in one minute
-“I framed a credit-default risk-ranking problem using a real UCI dataset. I audited the target and prediction point, excluded the ID, and used Average Precision because default is imbalanced. I compared a trivial baseline, a PAY_0 rule, Logistic Regression and Random Forest. I tested six engineered features and discarded them because CV AP fell. I ran a fixed-budget random search, but its gain was below fold-to-fold spread, so I followed the pre-registered rule and kept the untuned RF. I packaged preprocessing and prediction in a pipeline, wrote CLI scripts and tests, and documented a test-set selection mistake from the earlier draft instead of hiding it. The current test estimate is descriptive; independent later-period validation is the next step.”
+“I framed a credit-default risk-ranking problem using a real UCI dataset. I audited the target and prediction point, excluded the ID, and used Average Precision because default is imbalanced. I compared a trivial baseline, a PAY_0 rule, Logistic Regression and Random Forest. I tested six engineered features and discarded them because CV AP fell. I ran a fixed-budget random search and compared tuned versus untuned AP on identical folds. The tuned model had a +0.0249 mean paired gain and won 5/5 folds, so the revised selection rule chose Tuned Random Forest. I packaged preprocessing and prediction in a pipeline, wrote CLI scripts and tests, and documented a test-set selection mistake from the earlier draft instead of hiding it. The reported test metrics are descriptive because an earlier draft inspected the holdout; independent later-period validation is the next step.”

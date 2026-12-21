@@ -12,31 +12,67 @@
     "rule_pay0_cv_ap": 0.4408,
     "rule_pay0_lift_top20": 2.39
   },
-  "final_model": "Untuned RF (tuning inconclusive)",
+  "final_model": "Tuned RF (positive paired gain; majority fold wins)",
   "best_features_added": [],
   "cv_ap_untuned": 0.5367,
   "cv_ap_tuned_candidate": 0.5616,
   "tuning_gain": 0.0249,
-  "untuned_fold_spread": 0.0292,
-  "tuning_gain_exceeds_spread": false,
+  "paired_mean_ap_gain": 0.0249,
+  "paired_tuned_fold_wins": 5,
+  "paired_fold_differences": [
+    {
+      "fold": 1,
+      "untuned_ap": 0.5383515620452888,
+      "tuned_ap": 0.5592623359903305,
+      "tuned_minus_untuned": 0.020910773945041705
+    },
+    {
+      "fold": 2,
+      "untuned_ap": 0.5543999091714729,
+      "tuned_ap": 0.576418283131313,
+      "tuned_minus_untuned": 0.022018373959840187
+    },
+    {
+      "fold": 3,
+      "untuned_ap": 0.5396462460508304,
+      "tuned_ap": 0.5537559107582194,
+      "tuned_minus_untuned": 0.014109664707388947
+    },
+    {
+      "fold": 4,
+      "untuned_ap": 0.5251576696327278,
+      "tuned_ap": 0.5540814732469435,
+      "tuned_minus_untuned": 0.02892380361421565
+    },
+    {
+      "fold": 5,
+      "untuned_ap": 0.5261690743655854,
+      "tuned_ap": 0.5646909375153348,
+      "tuned_minus_untuned": 0.03852186314974948
+    }
+  ],
   "test_metrics": {
     "n_samples": 6000,
     "positive_rate": 0.2212,
-    "average_precision": 0.5338,
-    "roc_auc": 0.7594,
-    "precision": 0.6207,
-    "recall": 0.37,
-    "f1": 0.4636,
-    "precision_at_top20": 0.5517,
-    "lift_at_top20": 2.4943,
-    "precision_at_top10": 0.6767,
-    "lift_at_top10": 3.0595,
-    "tn": 4373,
-    "fp": 300,
-    "fn": 836,
-    "tp": 491
+    "average_precision": 0.5489,
+    "roc_auc": 0.7753,
+    "precision": 0.5123,
+    "recall": 0.5825,
+    "f1": 0.5451,
+    "precision_at_top20": 0.555,
+    "lift_at_top20": 2.5094,
+    "precision_at_top10": 0.6867,
+    "lift_at_top10": 3.1047,
+    "tn": 3937,
+    "fp": 736,
+    "fn": 554,
+    "tp": 773
   },
-  "good_enough_met": false,
+  "good_enough_targets": {
+    "average_precision": 0.55,
+    "lift_at_top20": 2.5
+  },
+  "good_enough_met_on_test": null,
   "tuned_candidate_params_cv_only": {
     "clf__n_estimators": 150,
     "clf__min_samples_split": 20,

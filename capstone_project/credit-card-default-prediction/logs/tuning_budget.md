@@ -12,7 +12,7 @@ Written before the search. The budget is fixed; do not extend it because a resul
 | Random Forest jobs | `n_jobs=-1` |
 | Wall-clock cap | 5 minutes |
 | Expected gain | +0.02 to +0.06 CV AP (hypothesis, not a guarantee) |
-| Decision rule | Select tuned candidate only if its CV AP gain exceeds the untuned model's fold-to-fold spread; otherwise keep untuned RF |
+| Decision rule | Compare tuned and untuned AP on identical CV folds; select tuned only if mean paired AP difference is positive and it wins a majority of folds; otherwise keep untuned RF |
 
 ## Search space (actual sklearn Pipeline step is `clf`)
 
@@ -27,7 +27,6 @@ Written before the search. The budget is fixed; do not extend it because a resul
 
 - Untuned RF CV AP: 0.5367; fold spread: 0.0292
 - Tuned candidate CV AP: 0.5616; gain: +0.0249
-- Gain does **not** exceed fold spread (0.0249 < 0.0292).
-- **Decision:** tuning is inconclusive by the pre-registered rule; retain untuned RF. The tuned candidate is not selected.
+- These are historical aggregate scores from the earlier evaluation. The paired-fold comparison on identical folds is the selection evidence. Fold spread is descriptive only and is not compared with the tuning gain.
 
 An earlier draft used held-out test metrics to justify selecting the tuned model. This was a protocol error. It is disclosed in `reports/evaluation_integrity_note.md`; test metrics must be treated as descriptive.

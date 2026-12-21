@@ -1,3 +1,4 @@
+
 # Python
 __pycache__/
 *.py[cod]
@@ -16,12 +17,20 @@ env/
 .ipynb_checkpoints/
 
 # Large raw data files and model checkpoints
+*.zip
 data/raw/*.xls
 data/raw/*.xlsx
 data/raw/*.csv
 data/raw/*.zip
 models/*.joblib
 models/*.pkl
+
+# Generated predictions
+outputs/predictions/*.csv
+
+# Keep evaluation summary in GitHub
+outputs/metrics/*.json
+!outputs/metrics/capstone_summary.json
 
 # OS / Editor
 .DS_Store
